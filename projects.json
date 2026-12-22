@@ -156,20 +156,6 @@
         ]
     },
     {
-        "id": "instinct-vs-code",
-        "title": "Instinct VS Code",
-        "category": "editorial",
-        "year": "2025",
-        "role": "Book Binding",
-        "thumbnail": "portfolio/editorial/instinctvcode/instinctvcode2.png",
-        "description": "Instinct vs Code is an editorial that uses two rivaling articles found online.",
-        "gallery": [
-            "portfolio/editorial/instinctvcode/instinctvcode2.png",
-            "portfolio/editorial/instinctvcode/instinctvcode5.png",
-            "portfolio/editorial/instinctvcode/instinctvcode6.png"
-        ]
-    },
-    {
         "id": "photographics",
         "title": "Photographic Process Book",
         "category": "editorial",
