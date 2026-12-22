@@ -5,11 +5,18 @@ window.isDraggingRow = false; // Flag to stop accidental clicks while dragging
 // Respect the user's OS/browser reduced-motion preference in both CSS and JavaScript.
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// FRACTURE V6: resolve immediately on repeat visits/reduced motion or if loader is unavailable.
+const portfolioEntranceReady = window.portfolioIntro?.ready ?? Promise.resolve();
+const isPortfolioIntroActive = () => window.portfolioIntro?.active === true;
+
+
 // Initialize
 async function loadProjects() {
     try {
         const response = await fetch("projects.json");
         projects = await response.json();
+        // Fetch while the logo plays, but start the grid's existing stagger at the handoff.
+        await portfolioEntranceReady;
         buildProjectGrid(projects, "all"); // Default to ALL category
     } catch (error) {
         console.error("Failed to load projects:", error);
@@ -32,7 +39,7 @@ if (cursor) {
 }
 
 function shouldAnimateCustomCursor() {
-    return Boolean(cursor) && window.innerWidth > 1100 && !reduceMotionQuery.matches;
+    return Boolean(cursor) && window.innerWidth > 1100 && !reduceMotionQuery.matches && !isPortfolioIntroActive();
 }
 
 document.addEventListener('mousemove', (e) => {
@@ -49,7 +56,7 @@ document.addEventListener('mousemove', (e) => {
 function spawnParticle(x, y) {
     // Decorative particles are intentionally disabled while a video project is open
     // and for users who prefer reduced motion.
-    if (!particleContainer || reduceMotionQuery.matches || document.body.classList.contains('video-performance-mode')) return;
+    if (!particleContainer || reduceMotionQuery.matches || isPortfolioIntroActive() || document.body.classList.contains('video-performance-mode')) return;
     if (Math.random() > 0.6) return;
 
     const particle = document.createElement('div');
@@ -307,7 +314,7 @@ function stopRowAnimations() {
 
 function startRowAnimation(container, index) {
     const state = container._rowAnimationState;
-    if (!state || state.running || reduceMotionQuery.matches) return;
+    if (!state || state.running || reduceMotionQuery.matches || isPortfolioIntroActive()) return;
 
     state.running = true;
 
@@ -888,7 +895,8 @@ window.addEventListener('DOMContentLoaded', () => {
     if (heroHeadline) {
         heroHeadline.innerHTML = ""; // Clear the hardcoded HTML
         typeQueue = typeQueue.then(async () => {
-            await sleep(600); // Wait a brief moment after load for dramatic effect
+            await portfolioEntranceReady; // Start the original typewriter after the logo handoff.
+            await sleep(600); // Preserve the original dramatic pause.
             await typewriteHTML(heroHeadline, headlineTexts["all"]);
         });
     }

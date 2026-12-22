@@ -6,10 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="eSr9i72BbqMlgqI7jyIzm8yguAuZGi2Y7lK4sTviAV0" />
     <title>Andrew Liao | Portfolio</title>
+    <!-- First-visit logo gate must load before the site stylesheet. -->
+    <script src="intro-loader.js"></script>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <!-- First-visit intro; hidden on repeat visits, or when reduced motion is enabled. -->
+    <div id="portfolio-intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+        <div id="portfolio-intro-stage" aria-hidden="true"></div>
+        <button type="button" id="portfolio-intro-skip" aria-label="Skip the logo introduction">SKIP INTRO <span aria-hidden="true">↗</span></button>
+    </div>
+
 
     <div class="system-hud">
         <div class="corner top-left"></div>
