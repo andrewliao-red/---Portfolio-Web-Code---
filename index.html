@@ -13,7 +13,7 @@
 </head>
 <body>
 
-    <!-- First-visit intro; hidden on repeat visits, or when reduced motion is enabled. -->
+    <!-- Reusable first-visit/replay intro; hidden when idle. -->
     <div id="portfolio-intro" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
         <div id="portfolio-intro-stage" aria-hidden="true"></div>
         <button type="button" id="portfolio-intro-skip" aria-label="Skip the logo introduction">SKIP INTRO <span aria-hidden="true">↗</span></button>
@@ -35,6 +35,11 @@
     <button class="nav-toggle hover-target" id="navToggle" aria-label="Open navigation menu">
         <span class="toggle-text">MENU</span>
         <span class="toggle-icon">☰</span>
+    </button>
+
+    <button class="play-intro-toggle hover-target" id="portfolio-intro-play" type="button" aria-label="Play logo introduction">
+        <span class="toggle-text">PLAY INTRO</span>
+        <span class="toggle-icon" aria-hidden="true">↻</span>
     </button>
 
     <aside class="sidebar-slidable" id="sidebar">

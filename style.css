@@ -1461,3 +1461,49 @@ html.portfolio-intro-pending body > :not(#portfolio-intro) *::after {
 @media (prefers-reduced-motion: reduce) {
     #portfolio-intro { transition: none; }
 }
+
+
+/* --- FIXED INTRO REPLAY CONTROL (matches the menu button) --- */
+.play-intro-toggle {
+    position: fixed;
+    right: max(2rem, env(safe-area-inset-right));
+    bottom: max(2rem, env(safe-area-inset-bottom));
+    z-index: 101;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    background: var(--red);
+    border: none;
+    color: var(--black);
+    font-family: "Orbitron", sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+html.portfolio-intro-controls-ready .play-intro-toggle {
+    display: flex;
+}
+.play-intro-toggle:hover,
+.play-intro-toggle:focus-visible {
+    background: var(--gold);
+    color: var(--black);
+    transform: scale(1.05);
+}
+.play-intro-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+@media (max-width: 700px) {
+    .play-intro-toggle {
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        padding: 0.75rem 1rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.portfolio-intro-controls-ready .play-intro-toggle {
+        display: none;
+    }
+}
